@@ -103,6 +103,7 @@ button:focus:not(:focus-visible),input[type=range]:focus:not(:focus-visible),#pr
 
 #menu[data-s=tour]{background:linear-gradient(#1f2d6b,#3f2a80 60%,#1c7a5c)}
 #menu[data-s=tour] .card{background:linear-gradient(#26367d,#3c2b82);border-color:#ffd23f;color:#fff;box-shadow:0 0 0 4px #c4811a,0 14px 30px rgba(0,0,0,.45)}
+#nmin{width:100%;box-sizing:border-box;border:3px solid #ffd23f;border-radius:999px;padding:9px 14px;font:700 18px 'Fredoka',sans-serif;color:#3b2a6b;background:#fffaf0;text-align:center}#tchg{margin:-2px 0 8px}#tname[readonly]{opacity:.9}
 #tname{width:100%;box-sizing:border-box;border:3px solid #ffd23f;border-radius:999px;padding:7px 14px;font:700 16px 'Fredoka',sans-serif;color:#3b2a6b;background:#fffaf0;text-align:center;margin:4px 0 8px}
 #tres{display:none;background:linear-gradient(#ffd86b,#ff9f2e);color:#4a2400;border-radius:16px;padding:8px 12px;margin:0 0 8px;font-weight:700;font-size:15px;border:2px solid #fff3b0}
 #tboard{width:100%;max-height:36vh;overflow-y:auto;display:flex;flex-direction:column;gap:5px;margin:0 0 10px;text-align:left}
@@ -248,6 +249,7 @@ body.winter #evbtn{background:linear-gradient(#bfe6ff,#5fb0ff)!important;color:#
 <canvas id="c"></canvas><div id="vig"></div><canvas id="snow" style="position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;display:none"></canvas>
 
 <div id="ad" class="over"><div id="adbox"><div id="adt"></div><div id="adbody"></div><button id="adx" class="obtn"></button></div></div>
+<div id="nm" class="over" style="z-index:40"><div id="upbox"><h2 id="nmt">👤 Apna naam chuno</h2><p id="nmp" style="margin:0 0 8px;font-weight:500;line-height:1.5"></p><input id="nmin" type="text" maxlength="14" autocomplete="off" placeholder="Jaise: Rahul_07"><div id="nmerr" style="color:#ff5a5a;font-weight:700;min-height:20px;font-size:14px;margin-top:4px"></div><button id="nmok" class="obtn g">Pakka</button><button id="nmno" class="obtn b">Baad me</button></div></div>
 <div id="up" class="over"><div id="upbox"><h2 id="uptitle"></h2><ul id="uplist"></ul><button id="upok" class="obtn g"></button><button id="uplater" class="obtn b">Baad me</button></div></div>
 <div id="s1" class="sp"><canvas id="fx"></canvas><button id="skip">SKIP ▶▶</button></div>
 <div id="s2" class="sp">
@@ -302,7 +304,7 @@ body.winter #evbtn{background:linear-gradient(#bfe6ff,#5fb0ff)!important;color:#
  </div>
  <div id="tourscreen" class="card">
   <h1 style="font-size:32px">🏆 Tournament</h1>
-  <input id="tname" type="text" maxlength="16" placeholder="Apna naam likho">
+  <input id="tname" type="text" maxlength="16" placeholder="Apna naam" readonly><button id="tchg" class="obtn b"></button>
   <section id="tabs"><button id="tabOn" class="on">🌐 Online</button><button id="tabBot">🤖 Practice (bots)</button></section>
   <section id="ojoin">
    <p style="font-size:14px;margin:0">Doston ke saath 60 second ki live race. Sabko same track milta hai!</p>
@@ -333,7 +335,7 @@ body.winter #evbtn{background:linear-gradient(#bfe6ff,#5fb0ff)!important;color:#
 <script>
 /* ===== AUTO-UPDATE LOADER =====
    __BV = is file ka version. Update aane par naya poora game phone me save hota hai aur agli baar wahi chalta hai (data wahi rehta hai). */
-window.__BV='3.2';
+window.__BV='3.3';
 (function(){try{var raw=localStorage.getItem('starhop.upd');if(!raw)return;var c=JSON.parse(raw);
  var nw=function(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false};
  if(nw(window.__BV,c.v)){localStorage.removeItem('starhop.upd');return}      /* APK me naya version aa gaya: purana cache hatao */
@@ -964,10 +966,10 @@ async function watchAd(){
    Naya version daalte waqt: APP_VERSION badlo aur online version file me wahi number likho.
    ========================================================= */
 /* APK me update popup chahiye to UPDATE_URL me apni online version file ka poora https link daalo */
-const APP_VERSION=window.__BV||'3.2';
+const APP_VERSION=window.__BV||'3.3';
 /* UPDATE_URL: apne hosted index.html ka poora https link (jaise GitHub Pages). Khali = auto-update band. */
 const UPDATE_URL='https://xgameing249-lang.github.io/starhop/index.html';
-const WHATS_NEW=['❄️ Naya Event: WINTER HOP (20-27 Dec) - Legendary Reindeer jeeto!','Event apne aap shuru hoga, game barf jaisa ho jayega','🔥 Kaala Yoddha event 19 Dec tak','1000 level, har 50 level par nayi duniya','Shop me 100 pehnne wale item','Video dekh kar coins','Game ab halka aur tez'];
+const WHATS_NEW=['👤 Apna username chuno (ek baar badal bhi sakte ho)','❄️ Naya Event: WINTER HOP (20-27 Dec) - Legendary Reindeer jeeto!','Event apne aap shuru hoga, game barf jaisa ho jayega','🔥 Kaala Yoddha event 19 Dec tak','1000 level, har 50 level par nayi duniya','Shop me 100 pehnne wale item','Video dekh kar coins','Game ab halka aur tez'];
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 function popup(title,lines,btn,go,later){$('uptitle').textContent=title;$('uplist').innerHTML=lines.map(l=>`<li>${esc(l)}</li>`).join('');$('upok').textContent=btn;$('uplater').style.display=later?'':'none';
  $('up').style.display='flex';$('upok').onclick=()=>{$('up').style.display='none';sfx('click');go&&go()};$('uplater').onclick=()=>{$('up').style.display='none'}}
@@ -1288,7 +1290,7 @@ function evTick(){if(booting)return;const sw=pickEvent()!==EVENT;if(sw){evSettle
  else if(menu.dataset.s==='ev'&&menuOn()){$('evt').textContent=evTxt();$('evnx').textContent=nextEvLine()}
  else if(menu.dataset.s==='main'&&menuOn())renderEvBtn();
  evLaunchPopup()}
-function evLaunchPopup(){if(!window.__updDone||evStatus()!=='live'||S.evSeen===EVENT.id||G||!menuOn()||menu.dataset.s!=='main'||$('up').style.display==='flex')return;
+function evLaunchPopup(){if(!window.__updDone||evStatus()!=='live'||S.evSeen===EVENT.id||G||!menuOn()||menu.dataset.s!=='main'||$('up').style.display==='flex'||$('nm').style.display==='flex'||(S.nmv==null&&!S.nmAsked))return;
  S.evSeen=EVENT.id;save();sfx('buy');
  popup(EVENT.icon+' '+EVENT.name.toUpperCase()+' shuru ho gaya!',['Grand Prize: '+EVENT.prizeName+' 🏆','Points jama karo: sitara, level, boss','Inaam ke liye Event button dabao'],'Event dekho ▶',()=>show('ev'),true)}
 setInterval(evTick,1000);
@@ -1326,7 +1328,7 @@ $('vs').onchange=()=>sfx('star');
 $('tlb').onclick=()=>{sfx('click');if(S.tele===false){S.tele=true;save();teleOpen()}else{teleOff();S.tele=false;save()}renderSet()};
 $('gx').onclick=()=>{const a=['auto','low','mid','high'];S.gfx=a[(a.indexOf(S.gfx||'auto')+1)%4];Q=S.gfx==='auto'?autoQ():a.indexOf(S.gfx)-1;save();applyQ();renderSet();sfx('click')};
 $('vb').onclick=()=>{S.vibe=!S.vibe;save();renderSet();buzz(60)};
-$('reset').onclick=()=>{if(confirm('Sach me sab progress mitana hai?')){S=Object.assign({},DEF,{best:{},ownedAnimals:['rabbit'],ownedColors:['orig'],ownedHats:['none'],wear:{head:null,face:null,neck:null,back:null},seen:APP_VERSION});selLv=1;save();applyVol();renderSet()}};
+$('reset').onclick=()=>{if(confirm('Sach me sab progress mitana hai?')){S=Object.assign({},DEF,{best:{},ownedAnimals:['rabbit'],ownedColors:['orig'],ownedHats:['none'],wear:{head:null,face:null,neck:null,back:null},seen:APP_VERSION,tname:S.tname,nmv:S.nmv,nmAsked:S.nmAsked});selLv=1;save();applyVol();renderSet()}};
 $('snd').onclick=()=>{initAudio();S.muted=!S.muted;$('snd').textContent=S.muted?'🔇':'🔊';applyVol();save()};
 $('snd').textContent=S.muted?'🔇':'🔊';
 
@@ -1368,11 +1370,26 @@ function getReward(){sfx('click');watchAd()}
 const BOTN=['Aarav','Riya','Kabir','Meera','Ishaan','Anaya','Vihaan','Sara','Dev','Zoya','Arjun','Tara'];
 function newCup(){const n=BOTN.slice().sort(()=>Math.random()-.5);S.cup={bots:n.slice(0,7).map(x=>({n:x,p:200+Math.floor(Math.random()*1800)})),me:0,last:null,plays:0};save()}
 function cupRows(myPts){const me=(S.tname||'Aap');return[...S.cup.bots.map(b=>({n:b.n,p:b.p})),{n:me+' (Aap)',p:myPts,me:1}].sort((a,b)=>b.p-a.p)}
-function renderTour(){if(!S.cup)newCup();if(document.activeElement!==$('tname'))$('tname').value=S.tname;netRender();
+function renderTour(){if(!S.cup)newCup();tchgUpd();netRender();
  const rows=cupRows(S.cup.me),md=['🥇','🥈','🥉'];
  $('tboard').innerHTML=rows.map((r,i)=>`<div class="trow ${r.me?'me':''}"><span class="tr-l"><span class="tr-rk">${md[i]||'#'+(i+1)}</span><span class="tr-nm">${r.n.replace(/</g,'&lt;')}</span></span><span class="tr-pt">${r.p} pts</span></div>`).join('');
  const tr=$('tres');if(S.cup.last!=null){const rk=rows.findIndex(r=>r.me)+1;tr.style.display='block';tr.textContent=`Pichhla khel: ${S.cup.last} pts • Aapka best: ${S.cup.me} • Rank #${rk}${rk===1?' 🎉':''}`}else tr.style.display='none'}
-$('tname').oninput=e=>{S.tname=e.target.value.trim().slice(0,16);save()};
+/* ---- Username: pehli baar chunna, phir sirf ek baar badal sakte ho ---- */
+if(S.tname&&S.nmv==null){S.nmv=1;save()}
+let nmMode='';
+function nmClean(v){return String(v||'').replace(/\s+/g,' ').trim()}
+function nmCheck(v){if(v.length<3)return'Kam se kam 3 akshar chahiye';if(v.length>14)return'Zyada se zyada 14 akshar';if(!/^[A-Za-z0-9_ ]+$/.test(v))return'Sirf A-Z, 0-9, space aur _ chalega';if(/^\d+$/.test(v))return'Sirf number nahi, kuch akshar bhi likho';return''}
+function nmShow(mode){nmMode=mode;const ch=mode==='change';$('nmt').textContent=ch?'✏️ Naam badlo':'👤 Apna naam chuno';
+ $('nmp').textContent=ch?'Dhyan do: naam sirf EK baar badal sakte ho. Uske baad pakka ho jayega.':'Ye naam tournament aur leaderboard me dikhega. Baad me sirf ek baar badal sakte ho.';
+ $('nmin').value=ch?(S.tname||''):'';$('nmerr').textContent='';$('nmno').textContent=ch?'Rehne do':'Baad me';$('nm').style.display='flex';setTimeout(()=>{try{$('nmin').focus()}catch(e){}},150)}
+$('nmok').onclick=()=>{const v=nmClean($('nmin').value),e=nmCheck(v);if(e){$('nmerr').textContent=e;return}
+ if(nmMode==='change'&&v===S.tname){$('nm').style.display='none';return}
+ S.tname=v;S.nmv=nmMode==='change'?2:1;save();$('nm').style.display='none';sfx('click');try{teleSend()}catch(e){}tchgUpd();if(screens.tour.style.display!=='none'&&screens.tour.style.display!=='')renderTour()};
+$('nmin').onkeydown=e=>{if(e.key==='Enter')$('nmok').click()};
+$('nmno').onclick=()=>{$('nm').style.display='none'};
+function tchgUpd(){const b=$('tchg'),t=$('tname');t.value=S.tname||'';if(S.nmv==null||!S.tname){b.textContent='👤 Naam chuno';b.disabled=false}else if(S.nmv<2){b.textContent='✏️ Naam badlo (1 baar baaki)';b.disabled=false}else{b.textContent='🔒 Naam pakka ho gaya';b.disabled=true}}
+$('tchg').onclick=()=>nmShow(S.nmv==null||!S.tname?'new':'change');
+setInterval(()=>{if(S.nmv!=null||S.nmAsked||booting||G||!menuOn()||menu.dataset.s!=='main')return;if($('up').style.display==='flex'||$('nm').style.display==='flex')return;S.nmAsked=1;nmShow('new')},800);
 $('tgo').onclick=()=>startGame('tour');
 $('tnew').onclick=()=>{newCup();sfx('click');renderTour()};
 
