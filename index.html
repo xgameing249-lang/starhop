@@ -249,6 +249,7 @@ body.winter #evbtn{background:linear-gradient(#bfe6ff,#5fb0ff)!important;color:#
 <canvas id="c"></canvas><div id="vig"></div><canvas id="snow" style="position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;display:none"></canvas>
 
 <div id="ad" class="over"><div id="adbox"><div id="adt"></div><div id="adbody"></div><button id="adx" class="obtn"></button></div></div>
+<div id="apkb" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(#120a34,#2a1a6e);color:#fff;align-items:center;justify-content:center;padding:22px;text-align:center;font-family:'Fredoka',sans-serif"><div style="max-width:340px;width:100%"><div style="font-size:54px">🚀</div><h2 style="margin:6px 0 8px;font-size:26px">Naya APK download karo</h2><p id="apkn" style="margin:0 0 10px;line-height:1.5;font-size:16px"></p><p id="apkv" style="margin:0 0 14px;font-size:13px;opacity:.8"></p><button id="apkdl" class="obtn g" style="width:100%">⬇ APK download karo</button><button id="apkcp" class="obtn b" style="width:100%">🔗 Link copy karo</button><p id="apku" style="margin:12px 0 0;font-size:12px;opacity:.75;word-break:break-all;user-select:all"></p><p style="margin:12px 0 0;font-size:12px;opacity:.75;line-height:1.5">Naya APK purane ke upar install karo. Coins, level aur naam bache rahenge.</p></div></div>
 <div id="nm" class="over" style="z-index:40"><div id="upbox"><h2 id="nmt">👤 Apna naam chuno</h2><p id="nmp" style="margin:0 0 8px;font-weight:500;line-height:1.5"></p><input id="nmin" type="text" maxlength="14" autocomplete="off" placeholder="Jaise: Rahul_07"><div id="nmerr" style="color:#ff5a5a;font-weight:700;min-height:20px;font-size:14px;margin-top:4px"></div><button id="nmok" class="obtn g">Pakka</button><button id="nmno" class="obtn b">Baad me</button></div></div>
 <div id="up" class="over"><div id="upbox"><h2 id="uptitle"></h2><ul id="uplist"></ul><button id="upok" class="obtn g"></button><button id="uplater" class="obtn b">Baad me</button></div></div>
 <div id="s1" class="sp"><canvas id="fx"></canvas><button id="skip">SKIP ▶▶</button></div>
@@ -335,7 +336,14 @@ body.winter #evbtn{background:linear-gradient(#bfe6ff,#5fb0ff)!important;color:#
 <script>
 /* ===== AUTO-UPDATE LOADER =====
    __BV = is file ka version. Update aane par naya poora game phone me save hota hai aur agli baar wahi chalta hai (data wahi rehta hai). */
-window.__BV='3.4';
+window.__BV='3.5';
+/* ===== APK UPDATE (har 2 mahine me ek baar) =====
+   __APK    = is APK ka build number. Har NAYA APK banate waqt ise 1 se badhao (2, 3, ...). Ye sirf APK ke saath badalta hai.
+   __MINAPK = sabse purana APK jo chalne diya jaye. Hosted (GitHub) file me ise badhao to purane APK wale
+              players ko "Naya APK download karo" ki screen dikhegi aur game ruk jayega.
+   __NEWAPK = (optional) naya APK aaya hai, par abhi zaroori nahi: sirf soch-samajh wala popup ("Baad me" ka option).
+   __APKURL = naya APK download karne ka https link (itch.io / GitHub release). __APKNOTE = ek chhoti line. */
+window.__APK=1;window.__MINAPK=1;window.__NEWAPK=1;window.__APKURL='';window.__APKNOTE='';
 (function(){try{var raw=localStorage.getItem('starhop.upd');if(!raw)return;var c=JSON.parse(raw);
  var nw=function(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false};
  if(nw(window.__BV,c.v)){localStorage.removeItem('starhop.upd');return}      /* APK me naya version aa gaya: purana cache hatao */
@@ -973,20 +981,42 @@ async function watchAd(){
    Naya version daalte waqt: APP_VERSION badlo aur online version file me wahi number likho.
    ========================================================= */
 /* APK me update popup chahiye to UPDATE_URL me apni online version file ka poora https link daalo */
-const APP_VERSION=window.__BV||'3.4';
+const APP_VERSION=window.__BV||'3.5';
+/* is APK ka asli build number: update iframe me chal rahe ho to bahar wale (APK) ka number lo, purane APK me ye hota hi nahi => 1 */
+const APK_BUILD=(()=>{try{const P=window.parent;if(P&&P!==window&&P.__BV)return Math.max(1,+P.__APK||1)}catch(e){}return Math.max(1,+window.__APK||1)})();
 /* UPDATE_URL: apne hosted index.html ka poora https link (jaise GitHub Pages). Khali = auto-update band. */
 const UPDATE_URL='https://xgameing249-lang.github.io/starhop/index.html';
-const WHATS_NEW=['🔒 Safety update: data aur naam ki suraksha','👤 Apna username chuno (ek baar badal bhi sakte ho)','❄️ Naya Event: WINTER HOP (20-27 Dec) - Legendary Reindeer jeeto!','Event apne aap shuru hoga, game barf jaisa ho jayega','🔥 Kaala Yoddha event 19 Dec tak','1000 level, har 50 level par nayi duniya','Shop me 100 pehnne wale item','Video dekh kar coins','Game ab halka aur tez'];
+const WHATS_NEW=['📦 Bade update ke liye APK download ki suvidha','🔒 Safety update: data aur naam ki suraksha','👤 Apna username chuno (ek baar badal bhi sakte ho)','❄️ Naya Event: WINTER HOP (20-27 Dec) - Legendary Reindeer jeeto!','Event apne aap shuru hoga, game barf jaisa ho jayega','🔥 Kaala Yoddha event 19 Dec tak','1000 level, har 50 level par nayi duniya','Shop me 100 pehnne wale item','Video dekh kar coins','Game ab halka aur tez'];
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 function popup(title,lines,btn,go,later){$('uptitle').textContent=title;$('uplist').innerHTML=lines.map(l=>`<li>${esc(l)}</li>`).join('');$('upok').textContent=btn;$('uplater').style.display=later?'':'none';
  $('up').style.display='flex';$('upok').onclick=()=>{$('up').style.display='none';sfx('click');go&&go()};$('uplater').onclick=()=>{$('up').style.display='none'}}
 let skipVer=null;
+/* ---------- naya APK zaroori hone par rok ---------- */
+let apkReq=null;
+try{apkReq=JSON.parse(localStorage.getItem('starhop.minapk')||'null')}catch(e){}
+function apkOpen(url){if(!/^https:\/\//.test(url||''))return;try{const w=window.open(url,'_blank');if(!w)location.href=url}catch(e){location.href=url}}
+function apkBlock(r){if(!r||!(r.min>APK_BUILD))return false;
+ try{localStorage.setItem('starhop.minapk',JSON.stringify(r))}catch(e){}
+ let b=$('apkb');b.style.display='flex';$('apkn').textContent=r.note||'Game ka bada update aaya hai. Purana version ab nahi chalega.';
+ $('apkv').textContent='Tumhara APK: v'+APK_BUILD+'  •  Chahiye: v'+r.min+' ya naya';
+ const has=/^https:\/\//.test(r.url||'');$('apkdl').style.display=has?'':'none';$('apkcp').style.display=has?'':'none';$('apku').textContent=has?r.url:'Download ka link abhi nahi mila. Jisne tumhe game diya, usse naya APK maango.';
+ $('apkdl').onclick=()=>apkOpen(r.url);
+ $('apkcp').onclick=()=>{const t=r.url;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('apkcp').textContent='✓ Link copy ho gaya'},()=>{$('apkcp').textContent='Upar se link dabake copy karo'})};
+ return true}
+function apkCheck(html){
+ const num=re=>{const m=html.match(re);return m?+m[1]:0},txt=(re,n)=>{const m=html.match(re);return m?m[1].slice(0,n):''};
+ const min=num(/window\.__MINAPK=(\d{1,4})\b/),nw=num(/window\.__NEWAPK=(\d{1,4})\b/),url=txt(/window\.__APKURL='(https:\/\/[^'\s]{4,300})'/,300),note=txt(/window\.__APKNOTE='([^'<>]{0,120})'/,120);
+ if(min>APK_BUILD){apkBlock({min,url,note});return 'block'}
+ if(apkReq){apkReq=null;try{localStorage.removeItem('starhop.minapk')}catch(e){}}
+ if(nw>APK_BUILD&&S.apkSeen!==nw){S.apkSeen=nw;save();popup('📦 Naya APK aaya hai (v'+nw+')',[note||'Naye features aur sudhaar ke liye naya APK lo','Coins aur level bache rahenge'],url?'⬇ Download':'Theek hai',()=>apkOpen(url),true);return 'soft'}
+ return ''}
 async function checkUpdate(){try{await checkUpdate0()}finally{window.__updDone=1}}
 async function checkUpdate0(){
  if(!UPDATE_URL||!/^https:\/\//.test(UPDATE_URL))return;
  if((G&&!G.over)||NET||$('up').style.display==='flex')return;
  try{const r=await fetch(UPDATE_URL+(UPDATE_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const html=await r.text();
   const m=html.match(/window\.__BV='([0-9.]{1,12})'/);
+  if(m&&html.length>=50000&&html.length<=2e6&&html.indexOf('</html>')>0&&html.indexOf('starhop3d.v2')>0&&apkCheck(html))return;   /* naya APK chahiye: update popup ki jagah wo dikhega */
   if(!m||!newer(m[1],APP_VERSION)||m[1]===skipVer||html.length<50000||html.length>2e6||html.indexOf('</html>')<0||html.indexOf('starhop3d.v2')<0||(G&&!G.over))return;
   const nm=html.match(/const WHATS_NEW=\[(.*?)\];/),notes=nm?[...nm[1].matchAll(/'([^']{1,80})'/g)].map(x=>x[1]).slice(0,6):[];
   popup(`🚀 Naya update aaya hai (v${m[1]})`,notes.length?notes:['Naye features ke liye update karo'],'⬇ Update Now',()=>applyUpdate(html,m[1]),true);
@@ -996,6 +1026,8 @@ function applyUpdate(html,v){
  catch(e){banner('Update save nahi ho paya (jagah kam hai?)');return}
  save();try{(window.top||window).location.reload()}catch(e){location.reload()}}
 function afterBoot(returning){
+ if(apkReq&&apkBlock(apkReq))return;
+ if(apkReq){apkReq=null;try{localStorage.removeItem('starhop.minapk')}catch(e){}}
  if(returning&&S.seen!==APP_VERSION){popup('🎉 Naya update!',WHATS_NEW,'Chalo khelte hain');S.evSeen=EVENT.id}
  S.seen=APP_VERSION;save();try{localStorage.setItem('starhop.bootn','0')}catch(e){}checkUpdate();setInterval(checkUpdate,600000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()})}
@@ -1842,7 +1874,7 @@ function teleOpen(){if(S.tele===false||TELE.ws||!navigator.onLine)return;let ws;
 function telePub(topic,obj,retain){if(!TELE.ok||!TELE.ws||TELE.ws.readyState!==1)return;
  try{TELE.ws.send(mqPacket(retain?0x31:0x30,mqStr(topic),obj==null?[]:enc.encode(JSON.stringify(obj))))}catch(e){}}
 function teleState(){const E=evState(),ua=navigator.userAgent||'';
- return{id:S.pid,born:S.born||0,adh:S.adh||{},name:myName(),v:APP_VERSION,coins:S.coins,total:S.total,lv:S.unlocked,animal:S.animal,own:S.ownedAnimals.length,
+ return{id:S.pid,born:S.born||0,adh:S.adh||{},name:myName(),v:APP_VERSION,apk:APK_BUILD,coins:S.coins,total:S.total,lv:S.unlocked,animal:S.animal,own:S.ownedAnimals.length,
   ev:E.pts,evg:E.got.length,gp:E.got.includes(EVENT.steps.length-1)?1:0,ads:S.ad&&S.ad.day===today()?S.ad.n:0,gfx:Q,
   ram:navigator.deviceMemory||0,cpu:navigator.hardwareConcurrency||0,scr:innerWidth+'x'+innerHeight,
   os:/Android/i.test(ua)?'Android':/iPhone|iPad/i.test(ua)?'iOS':'Web',app:(window.Android||window.AndroidInterface)?1:0,play:G?1:0,t:Date.now()}}
