@@ -335,7 +335,7 @@ body.winter #evbtn{background:linear-gradient(#bfe6ff,#5fb0ff)!important;color:#
 <script>
 /* ===== AUTO-UPDATE LOADER =====
    __BV = is file ka version. Update aane par naya poora game phone me save hota hai aur agli baar wahi chalta hai (data wahi rehta hai). */
-window.__BV='3.3';
+window.__BV='3.4';
 (function(){try{var raw=localStorage.getItem('starhop.upd');if(!raw)return;var c=JSON.parse(raw);
  var nw=function(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false};
  if(nw(window.__BV,c.v)){localStorage.removeItem('starhop.upd');return}      /* APK me naya version aa gaya: purana cache hatao */
@@ -368,6 +368,13 @@ let RETURNING=false;try{RETURNING=!!localStorage.getItem(SAVE_KEY)}catch(e){}
 /* purane save wale ka chuna hua janwar uske paas hi rahe */
 if(!Array.isArray(S.ownedAnimals)||S.ownedAnimals===DEF.ownedAnimals)S.ownedAnimals=[...new Set(['rabbit',S.animal])];
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+/* save data ki safai: kharab/badli hui value se game na tute */
+(function(){const n=(v,a,b,d)=>{v=Number(v);return isFinite(v)?Math.min(b,Math.max(a,Math.floor(v))):d};
+ S.coins=n(S.coins,0,1e9,0);S.total=n(S.total,0,1e12,0);S.unlocked=n(S.unlocked,1,1000,1);
+ if(typeof S.tname!=='string'||S.tname.length>16||!/^[A-Za-z0-9_ ]*$/.test(S.tname))S.tname='';
+ if(!(S.nmv===1||S.nmv===2))S.nmv=S.tname?1:null;
+ ['ownedAnimals','ownedColors','ownedHats'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=DEF[k].slice();S[k]=S[k].filter(x=>typeof x==='string'&&x.length<30).slice(0,300)});
+ if(typeof S.pid!=='string'||!/^[a-z0-9]{6,20}$/.test(S.pid))delete S.pid})();
 /* purani topi nayi 'sir' jagah me */
 S.wear=Object.assign({head:S.hat&&S.hat!=='none'?S.hat:null,face:null,neck:null,back:null},S.wear||{});
 if(S.unlocked===30&&S.best[30]!=null)S.unlocked=31;
@@ -966,10 +973,10 @@ async function watchAd(){
    Naya version daalte waqt: APP_VERSION badlo aur online version file me wahi number likho.
    ========================================================= */
 /* APK me update popup chahiye to UPDATE_URL me apni online version file ka poora https link daalo */
-const APP_VERSION=window.__BV||'3.3';
+const APP_VERSION=window.__BV||'3.4';
 /* UPDATE_URL: apne hosted index.html ka poora https link (jaise GitHub Pages). Khali = auto-update band. */
 const UPDATE_URL='https://xgameing249-lang.github.io/starhop/index.html';
-const WHATS_NEW=['👤 Apna username chuno (ek baar badal bhi sakte ho)','❄️ Naya Event: WINTER HOP (20-27 Dec) - Legendary Reindeer jeeto!','Event apne aap shuru hoga, game barf jaisa ho jayega','🔥 Kaala Yoddha event 19 Dec tak','1000 level, har 50 level par nayi duniya','Shop me 100 pehnne wale item','Video dekh kar coins','Game ab halka aur tez'];
+const WHATS_NEW=['🔒 Safety update: data aur naam ki suraksha','👤 Apna username chuno (ek baar badal bhi sakte ho)','❄️ Naya Event: WINTER HOP (20-27 Dec) - Legendary Reindeer jeeto!','Event apne aap shuru hoga, game barf jaisa ho jayega','🔥 Kaala Yoddha event 19 Dec tak','1000 level, har 50 level par nayi duniya','Shop me 100 pehnne wale item','Video dekh kar coins','Game ab halka aur tez'];
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 function popup(title,lines,btn,go,later){$('uptitle').textContent=title;$('uplist').innerHTML=lines.map(l=>`<li>${esc(l)}</li>`).join('');$('upok').textContent=btn;$('uplater').style.display=later?'':'none';
  $('up').style.display='flex';$('upok').onclick=()=>{$('up').style.display='none';sfx('click');go&&go()};$('uplater').onclick=()=>{$('up').style.display='none'}}
@@ -980,7 +987,7 @@ async function checkUpdate0(){
  if((G&&!G.over)||NET||$('up').style.display==='flex')return;
  try{const r=await fetch(UPDATE_URL+(UPDATE_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const html=await r.text();
   const m=html.match(/window\.__BV='([0-9.]{1,12})'/);
-  if(!m||!newer(m[1],APP_VERSION)||m[1]===skipVer||html.length<50000||html.indexOf('</html>')<0||html.indexOf('starhop3d.v2')<0||(G&&!G.over))return;
+  if(!m||!newer(m[1],APP_VERSION)||m[1]===skipVer||html.length<50000||html.length>2e6||html.indexOf('</html>')<0||html.indexOf('starhop3d.v2')<0||(G&&!G.over))return;
   const nm=html.match(/const WHATS_NEW=\[(.*?)\];/),notes=nm?[...nm[1].matchAll(/'([^']{1,80})'/g)].map(x=>x[1]).slice(0,6):[];
   popup(`🚀 Naya update aaya hai (v${m[1]})`,notes.length?notes:['Naye features ke liye update karo'],'⬇ Update Now',()=>applyUpdate(html,m[1]),true);
   $('uplater').onclick=()=>{skipVer=m[1];$('up').style.display='none'}}catch(e){}}
@@ -1321,7 +1328,7 @@ const lvGo=p=>{lvPage=clamp(p,0,Math.ceil(MAXLV/PER)-1);sfx('click');renderLevel
 $('lvprev').onclick=()=>lvGo(lvPage-1);$('lvnext').onclick=()=>lvGo(lvPage+1);$('lvcur').onclick=()=>lvGo((S.unlocked-1)/PER|0);
 $('lvs').onclick=e=>{const b=e.target.closest('button[data-l]');if(!b||b.disabled)return;selLv=+b.dataset.l;sfx('click');show('main')};
 
-function renderSet(){$('tlb').textContent='📊 Gumnaam stats: '+(S.tele===false?'Off':'On');$('vm').value=S.vm;$('vs').value=S.vs;$('vb').textContent='📳 Vibration: '+(S.vibe?'On':'Off');$('gx').textContent='🖼️ Graphics: '+{auto:'Auto',low:'Halka (tez)',mid:'Normal',high:'Best'}[S.gfx||'auto']}
+function renderSet(){$('tlb').textContent='📊 Stats (naam, level, coins): '+(S.tele===false?'Off':'On');$('vm').value=S.vm;$('vs').value=S.vs;$('vb').textContent='📳 Vibration: '+(S.vibe?'On':'Off');$('gx').textContent='🖼️ Graphics: '+{auto:'Auto',low:'Halka (tez)',mid:'Normal',high:'Best'}[S.gfx||'auto']}
 $('vm').oninput=e=>{S.vm=+e.target.value;applyVol();save()};
 $('vs').oninput=e=>{S.vs=+e.target.value;applyVol();save()};
 $('vs').onchange=()=>sfx('star');
@@ -1372,7 +1379,7 @@ function newCup(){const n=BOTN.slice().sort(()=>Math.random()-.5);S.cup={bots:n.
 function cupRows(myPts){const me=(S.tname||'Aap');return[...S.cup.bots.map(b=>({n:b.n,p:b.p})),{n:me+' (Aap)',p:myPts,me:1}].sort((a,b)=>b.p-a.p)}
 function renderTour(){if(!S.cup)newCup();tchgUpd();netRender();
  const rows=cupRows(S.cup.me),md=['🥇','🥈','🥉'];
- $('tboard').innerHTML=rows.map((r,i)=>`<div class="trow ${r.me?'me':''}"><span class="tr-l"><span class="tr-rk">${md[i]||'#'+(i+1)}</span><span class="tr-nm">${r.n.replace(/</g,'&lt;')}</span></span><span class="tr-pt">${r.p} pts</span></div>`).join('');
+ $('tboard').innerHTML=rows.map((r,i)=>`<div class="trow ${r.me?'me':''}"><span class="tr-l"><span class="tr-rk">${md[i]||'#'+(i+1)}</span><span class="tr-nm">${esc(r.n)}</span></span><span class="tr-pt">${r.p} pts</span></div>`).join('');
  const tr=$('tres');if(S.cup.last!=null){const rk=rows.findIndex(r=>r.me)+1;tr.style.display='block';tr.textContent=`Pichhla khel: ${S.cup.last} pts • Aapka best: ${S.cup.me} • Rank #${rk}${rk===1?' 🎉':''}`}else tr.style.display='none'}
 /* ---- Username: pehli baar chunna, phir sirf ek baar badal sakte ho ---- */
 if(S.tname&&S.nmv==null){S.nmv=1;save()}
